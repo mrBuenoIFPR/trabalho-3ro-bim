@@ -26,7 +26,7 @@ programa
 		cadeia timeTreinador[6]
 		cadeia meuTime[6] = {"Charizard", "Blastoise", "Venusaur", "Alakazam", "Jolteon", "Beedrill"}
 		inteiro timeJogador[6]
-		cadeia treinadores[3] = {"Red" , "Gary", "Ash" }
+		cadeia timeGary[6] = {"Venusaur", "Blaziken", "Feraligatr", "Ampharos", "Gardevoir", "Heracross"}
 	
 		//lista(s) global(is)
 		cadeia habTexto[18][4] = 
@@ -148,10 +148,6 @@ programa
 		{//função inicio (o famoso arroz com feijão)
 			abertura()
 			historia(1)
-			nome()
-			timeTreinadorinadores()
-			vida()
-			batalha()
 		}
 
 		funcao abertura()
@@ -234,19 +230,9 @@ programa
 			limpa()
 		}
 
-		funcao timeTreinadorinadores()
-		{//essa função simplesmente sorteia o time dos oponentes
-			para(inteiro i=0; i < 6; i++){
-				
-				timeTreinador[i] = pokemon[u.sorteia(0,5)][u.sorteia(0,2)]
-			}
-		}
-	    
 		funcao dialogo_batalha()
 		{
-			cadeia treinador_aleatorio = treinadores[u.sorteia(0,2)]
-	
-		 	escreva_devagar("Você lutará com o treinador "+treinador_aleatorio+"!\nHora de batalhar!\n", 40)
+		 	escreva_devagar("Você lutará contra Gary!\nHora de batalhar!\n", 40)
 		 	limpa()
 		 	escreva("Você lutará contra o Pokemon" + timeTreinador[0],40)
 		 	batalha()
@@ -657,7 +643,7 @@ programa
 			escolha(parte)
 			{		
 				caso 1:
-					escreva_devagar("Você estava a jogar Pokémon no seu GameBoy, quando viu algo diferente no Centro Pokémon:\numa porta do lado do PC. “O que é isso?”, perguntou silenciosamente a si mesmo. “Será que\ncomprei o cartucho certo? O cara do camelô disse que era original...” A dúvida dividiu\nsua mente em duas: entro na porta ou pego o outro cartucho?", 35)
+					escreva_devagar("Você estava jogando Pokémon no seu GameBoy, quando viu algo diferente no Centro Pokémon:\numa porta do lado do PC. “O que é isso?”, perguntou silenciosamente a si mesmo. “Será que\ncomprei o cartucho certo? O cara do camelô disse que era original...” A dúvida dividiu\nsua mente em duas: entro na porta ou pego o outro cartucho?", 35)
 					escreva_devagar("\nO que você vai fazer?\n[ 1 ] - entrar na sala\n[ 2 ] - usar um cartucho diferente\n ", 35)
 					leia(primeiraOpcao)
 
@@ -685,7 +671,6 @@ programa
 						limpa()
 						u.aguarde(500)
 						escolhas()	
-						timeTreinadorinadores()
 						vida()
 						dialogo_batalha()	
 						batalha()
